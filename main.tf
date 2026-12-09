@@ -14,5 +14,15 @@ resource "azurerm_stream_analytics_output_synapse" "stream_analytics_output_syna
   stream_analytics_job_name = each.value.stream_analytics_job_name
   table                     = each.value.table
   user                      = each.value.user
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
