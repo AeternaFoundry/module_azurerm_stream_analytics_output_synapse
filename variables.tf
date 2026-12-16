@@ -49,6 +49,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.stream_analytics_output_synapses : (
+        (v.password_key_vault_id == null) == (v.password_key_vault_secret_name == null)
+      )
+    ])
+    error_message = "must set both password_key_vault_id and password_key_vault_secret_name, or neither"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.stream_analytics_output_synapses : (
         length(v.name) > 0
       )
     ])
